@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Escape!! Frisbee and the Evolution of Double Disc Court</title>
+  <meta name="description" content="An argument for Escape!! Frisbee as an action-forward, spectator-friendly evolution of classic Double Disc Court (DDC), supported by game data (Fundex)." />
+
+  <style>
+    :root{
+      --bg:#0b0e14;
+      --panel:#0f1420;
+      --text:#e7ecf4;
+      --muted:rgba(231,236,244,.70);
+      --line:rgba(231,236,244,.14);
+      --line2:rgba(231,236,244,.22);
+      --card:rgba(255,255,255,.05);
+      --shadow:0 12px 35px rgba(0,0,0,.35);
+      --accent:#67e8f9;
+      --accent2:#a78bfa;
+
+      --maxw: 980px;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      --serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      --radius: 18px;
+      --radius2: 26px;
+    }
+
+    :root[data-theme="light"]{
+      --bg:#ffffff;
+      --panel:#fbfbfe;
+      --text:#0b1220;
+      --muted:rgba(11,18,32,.72);
+      --line:rgba(11,18,32,.14);
+      --line2:rgba(11,18,32,.22);
+      --card:rgba(2,6,23,.05);
+      --shadow:0 10px 28px rgba(2,6,23,.10);
+      --accent:#2563eb;
+      --accent2:#7c3aed;
+    }
+
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      color:var(--text);
+      font-family:var(--serif);
+      line-height:1.62;
+      background:
+        radial-gradient(1100px 900px at 15% -10%, rgba(103,232,249,.16), transparent 60%),
+        radial-gradient(900px 700px at 95% 10%, rgba(167,139,250,.14), transparent 55%),
+        var(--bg);
+    }
+
+    a{ color:var(--accent); text-decoration:none; }
+    a:hover{ text-decoration:underline; }
+
+    .wrap{ max-width:var(--maxw); margin:0 auto; padding: 22px 18px; }
+
+    /* Topbar */
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--bg) 70%, transparent);
+      border-bottom:1px solid var(--line);
+    }
+    .topbar-inner{
+      max-width:var(--maxw);
+      margin:0 auto;
+      padding:10px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width: 220px;
+    }
+    .mark{
+      width:34px; height:34px; border-radius:12px;
+      background:
+        radial-gradient(circle at 30% 30%, var(--accent), transparent 55%),
+        radial-gradient(circle at 70% 70%, var(--accent2), transparent 55%),
+        color-mix(in srgb, var(--panel) 70%, transparent);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+    }
+    .brand-text{
+      font-family:var(--sans);
+      font-weight:750;
+      letter-spacing:-.01em;
+      font-size:.98rem;
+      line-height:1.15;
+    }
+    .brand-sub{
+      font-family:var(--sans);
+      font-size:.82rem;
+      color:var(--muted);
+      margin-top:1px;
+    }
+
+    .btn{
+      border:1px solid var(--line);
+      background: color-mix(in srgb, var(--panel) 82%, transparent);
+      color:var(--text);
+      border-radius:999px;
+      padding:8px 12px;
+      font-family:var(--sans);
+      font-size:.92rem;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      user-select:none;
+      transition: transform .08s ease, background .12s ease, border-color .12s ease;
+    }
+    .btn:hover{
+      background: color-mix(in srgb, var(--panel) 92%, transparent);
+      border-color:var(--line2);
+      transform: translateY(-1px);
+      text-decoration:none;
+    }
+    .btn:active{ transform: translateY(0); }
+
+    /* Hero */
+    header.hero{ padding: 24px 0 10px 0; }
+    .hero-card{
+      border:1px solid var(--line);
+      border-radius:var(--radius2);
+      background: linear-gradient(180deg,
+        color-mix(in srgb, var(--panel) 88%, transparent),
+        color-mix(in srgb, var(--panel) 72%, transparent)
+      );
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .hero-inner{ padding: 22px 20px 18px 20px; }
+    h1{
+      font-family:var(--sans);
+      font-size: clamp(1.9rem, 3vw, 2.6rem);
+      line-height:1.1;
+      margin:0 0 10px 0;
+      letter-spacing:-.02em;
+    }
+    .subtitle{
+      font-family:var(--sans);
+      color:var(--muted);
+      margin:0 0 10px 0;
+      max-width: 80ch;
+    }
+    .meta{
+      display:flex; flex-wrap:wrap; gap:8px;
+      font-family:var(--sans);
+      color:var(--muted);
+      font-size:.92rem;
+    }
+    .pill{
+      border:1px solid var(--line);
+      background: color-mix(in srgb, var(--card) 85%, transparent);
+      padding:6px 10px;
+      border-radius:999px;
+    }
+    .hero-foot{
+      border-top:1px solid var(--line);
+      padding: 10px 20px;
+      font-family:var(--sans);
+      font-size:.9rem;
+      color:var(--muted);
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+      background: color-mix(in srgb, var(--card) 70%, transparent);
+    }
+
+    /* Article */
+    article{
+      margin-top:16px;
+      border:1px solid var(--line);
+      border-radius:var(--radius2);
+      background: color-mix(in srgb, var(--panel) 86%, transparent);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .article-inner{ padding: 24px 20px 28px 20px; }
+
+    .article-meta{
+      font-family:var(--sans);
+      font-size:.95rem;
+      color:var(--muted);
+      border:1px solid var(--line);
+      background: color-mix(in srgb, var(--card) 85%, transparent);
+      border-radius:14px;
+      padding:10px 12px;
+      margin: 0 0 18px 0;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .article-meta strong{ color:var(--text); }
+
+    .lead{
+      font-size:1.08rem;
+      margin-top:0;
+    }
+
+    h2{
+      font-family:var(--sans);
+      font-size: 1.35rem;
+      letter-spacing:-.01em;
+      margin: 26px 0 10px 0;
+      scroll-margin-top: 88px;
+    }
+
+    p{ margin: 0 0 14px 0; }
+    .hook{
+      font-family:var(--sans);
+      font-size:1.06rem;
+      border-left: 4px solid color-mix(in srgb, var(--accent) 55%, var(--line));
+      background: color-mix(in srgb, var(--card) 80%, transparent);
+      padding: 12px 14px;
+      border-radius: 14px;
+      margin: 0 0 16px 0;
+    }
+
+    /* Data callout */
+    .data-callout{
+      border:1px solid var(--line);
+      background: color-mix(in srgb, var(--card) 90%, transparent);
+      border-radius:18px;
+      padding:18px;
+      margin: 18px 0 22px 0;
+      box-shadow: var(--shadow);
+    }
+    .data-callout h3{
+      margin:0 0 8px 0;
+      font-family:var(--sans);
+      font-size:1.05rem;
+      letter-spacing:-.01em;
+    }
+    .data-callout p{ margin: 10px 0; color: var(--muted); font-family:var(--sans); font-size:.96rem; }
+    .data-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin: 12px 0 10px 0;
+    }
+    .data-cell{
+      border:1px solid var(--line);
+      background: color-mix(in srgb, var(--panel) 82%, transparent);
+      border-radius: 16px;
+      padding: 12px 12px;
+    }
+    .data-label{
+      font-family:var(--sans);
+      color:var(--muted);
+      font-size:.85rem;
+      margin-bottom: 4px;
+    }
+    .data-value{
+      font-family:var(--sans);
+      font-weight:800;
+      font-size:1.7rem;
+      letter-spacing:-.01em;
+      line-height:1.05;
+    }
+    .data-sub{
+      font-family:var(--sans);
+      color:var(--muted);
+      font-size:.85rem;
+      margin-top: 3px;
+    }
+    .data-foot{
+      margin: 10px 0 0 0;
+      font-family:var(--sans);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    .mono{ font-family: var(--mono); font-size: .95em; color: var(--text); }
+
+    footer{
+      margin-top: 18px;
+      border-top: 1px solid var(--line);
+      background: color-mix(in srgb, var(--panel) 82%, transparent);
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: .92rem;
+    }
+    .footer-inner{
+      max-width: var(--maxw);
+      margin:0 auto;
+      padding: 18px 18px;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    @media print{
+      :root, :root[data-theme="light"]{
+        --bg:#fff; --panel:#fff; --text:#000; --muted:#333; --line:#ddd; --line2:#ccc;
+        --card:#f6f6f6; --shadow:none; --accent:#000; --accent2:#000;
+      }
+      body{ background:#fff; }
+      .topbar{ display:none !important; }
+      article, .hero-card{ box-shadow:none; }
+      a{ color:#000; text-decoration:underline; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="mark" aria-hidden="true"></div>
+        <div>
+          <div class="brand-text">play-escape</div>
+          <div class="brand-sub">Escape!! Frisbee · DDC narrative</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn" id="themeBtn" type="button" title="Toggle light/dark">Theme</button>
+        <button class="btn" onclick="window.print()" type="button" title="Print / Save PDF">Print</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-card">
+        <div class="hero-inner">
+          <h1>Escape!! Frisbee and the Evolution of Double Disc Court</h1>
+          <p class="subtitle">
+            A case for Escape!! as an action-forward format that increases escape attempts and highlights the skills that define DDC.
+          </p>
+          <div class="meta">
+            <span class="pill"><strong>Focus:</strong> escapes, risk, initiative</span>
+            <span class="pill"><strong>Evidence:</strong> Fundex (2023–2025)</span>
+            <span class="pill"><strong>Last updated:</strong> February 2026</span>
+          </div>
+        </div>
+        <div class="hero-foot">
+          <div>Single-file HTML · GitHub Pages ready</div>
+          <div class="mono">index.html</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <div class="article-inner">
+        <div class="article-meta">
+          <div><strong>Last updated:</strong> February 2026</div>
+          <div><strong>Repository:</strong> <span class="mono">jelsner/play-escape</span></div>
+        </div>
+
+        <p class="hook">
+          Double Disc Court is most distinctive when a team is forced to escape an attack.
+          Those moments demand rapid communication, coordinated movement, and decisive action.
+          Games that generate more escapes tend to showcase the sport.
+        </p>
+
+        <p class="lead">
+          At its core, DDC is built on a simple premise: two discs are in play at the same time.
+          That condition shapes everything about play, positioning, communication, anticipation, and decision-making under uncertainty.
+        </p>
+
+        <p>
+          Most disc sports revolve around possession. DDC revolves around pressure.
+          When one team attacks by sending both discs toward the same court, the defending team must respond immediately and in coordination.
+          If they manage the attack cleanly, they have a brief chance to reverse the pressure. This is one of the defining skills of the sport.
+        </p>
+
+        <p>
+          An escape is not just defensive survival. When executed well, it's frequently followed by a counterattack, particularly if the escaping team ends up holding the yellow disc.
+          Initiative can change quickly. Few sports produce this kind of quick tactical swing.
+          Because of this, the most engaging rallies are not necessarily the longest ones, but ones where teams are forced to manage risk, make quick decisions, communicate clearly, and act.
+        </p>
+
+        <h2 id="escape-skill">What It Takes to Escape</h2>
+
+        <p>
+          Escaping an attack requires more than quick hands. Teammates must instantly decide and communicate which disc to play first while maintaining awareness of the second disc and each other’s positioning.
+          The stakes are high. If both defenders touch the discs at the same time, the attacking team is awarded two points.
+          That risk forces coordination; hesitation or miscommunication is often punished immediately.
+        </p>
+
+        <p>
+          For new players learning to escape is the fastest way to understand the game. It teaches spacing, communication, timing, and shared decision-making.
+          The core competencies that allow players to advance. A format that produces more escape attempts therefore produces more opportunities to practice the sport’s most important skill.
+        </p>
+
+        <h2 id="classic-constraint">A Structural Constraint in Classic DDC</h2>
+
+        <p>
+          Classic DDC has benefited from decades of stability. Its rules are well tested, and they continue to support high-level competition.
+          At advanced levels, however, players naturally optimize toward lower-risk strategies.
+          This tendency is most visible during impasses when both teams are holding a disc and play must restart.
+        </p>
+
+        <p>
+          Under classic rules, the team that scored the previous point is responsible for initiating the restart, and that responsibility does not change during the rally.
+          The predictable response is to initiate safely. Deep throws carry less risk than aggressive ones, and rallies can settle into extended exchanges that emphasize control rather than initiative.
+          These rallies demand skill, but they do not always generate many attacks.
+          When attacks are less frequent, escapes are as well, and the game can drift away from the moments that best express its uniqueness.
+        </p>
+
+        <h2 id="escape-format">Escape!! Frisbee: Small Change, Noticeable Effect</h2>
+
+        <p>
+          Escape!! Frisbee keeps the structure of DDC intact while adjusting two conditions that influence how rallies develop.
+          Escape!! Frisbee uses one red disc and one yellow disc.
+          Experienced players generally track both without difficulty, but the color difference makes responsibility immediately clear: everyone can see which team holds the disc that must restart play.
+          For spectators, this clarity makes the flow of the point easier to follow.
+        </p>
+
+        <p>
+          Escape!! Frisbee requires the team holding the yellow disc to initiate play at an impasse, regardless of which team scored previously.
+          Because possession can change during a rally, the obligation to initiate can shift as well.
+          Initiative is dynamic rather than fixed.
+          This has practical consequences.
+          Teams cannot rely on the same side restarting play.
+          Safe positioning is harder to preserve.
+          Attacks arise from less-than-perfect setups and escape opportunities increase.
+          Suboptimal attacks create openings.
+          When attacks occur more often, teams must repeatedly manage risk and make decisions under pressure.
+          The game becomes more active.
+        </p>
+
+        <h2 id="data">Evidence from Game Data</h2>
+
+        <p>
+          Games filmed over the period 2023–2025 were analyzed using a simple measure of activity,
+          Fundex (fun index) = Double Troubles ÷ Total Game Points, where “Double Trouble” counts attacks — moments when both discs are in or moving toward the same court.
+          Across these games, Escape!! Frisbee produced an average Fundex of 1.110 (median 1.054, n = 56), compared with classic DDC’s average of 0.969 (median 0.935, n = 16).
+        </p>
+
+        <div class="data-callout" role="note" aria-label="Fundex summary">
+          <h3>Fundex summary (17 m court separation)</h3>
+          <p>
+            Fundex = <span class="mono">DoubleTroubles ÷ TotalPoints</span>. Higher values indicate more attacks per point.
+          </p>
+
+          <div class="data-grid">
+            <div class="data-cell">
+              <div class="data-label">Escape!! Frisbee</div>
+              <div class="data-value">1.110</div>
+              <div class="data-sub">mean Fundex · median 1.054 · n = 56</div>
+            </div>
+            <div class="data-cell">
+              <div class="data-label">Classic DDC</div>
+              <div class="data-value">0.969</div>
+              <div class="data-sub">mean Fundex · median 0.935 · n = 16</div>
+            </div>
+            <div class="data-cell">
+              <div class="data-label">Difference</div>
+              <div class="data-value">+15%</div>
+              <div class="data-sub">≈ one additional attack every 7 points</div>
+            </div>
+          </div>
+
+          <p class="data-foot">
+            Statistical tests suggest the difference is unlikely to be random.
+            Interpretation: when responsibility to initiate can shift during a rally, attacks occur more often; more attacks lead to more escape attempts and more tactical reversals.
+          </p>
+        </div>
+
+        <p>
+          This represents roughly 15% more attacks per point in Escape!! Frisbee games, and statistical tests suggest the difference is unlikely to be random.
+          In practical terms, Escape!! Frisbee produces about one additional attack every seven points.
+          When responsibility to initiate can shift during a rally, attacks occur more often.
+          More attacks lead to more escape attempts, and more escapes produce the tactical reversals that define the sport.
+        </p>
+
+        <h2 id="history">Consistent With the Sport’s History</h2>
+
+        <p>
+          Double Disc Court has evolved through adjustments rather than wholesale redesign.
+          Partnership play expanded strategy, governing associations standardized competition, and international governance stabilized the rules.
+          Escape!! Frisbee fits within this tradition.
+          It tweaks an incentive structure that shapes how rallies unfold, encouraging the kind of play that many players enjoy watching and need for faster skill development.
+          The underlying game remains unchanged.
+          Two discs are still in play.
+          Teams are still required to communicate, manage risk, and make decisions under pressure.
+          What changes is how often those defining moments occur.
+        </p>
+
+        <p>
+          Escape!! Frisbee does not redefine Double Disc Court.
+          It simply creates more opportunities for the skills that already define it — attacks that demand coordination, escapes that require trust, and rallies where initiative can change quickly.
+          For players learning the game and for those watching it, that brings the sport closer to its essential character.
+          More escapes mean more learning and a clearer expression of what makes the game unique.
+        </p>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        Built for GitHub Pages · Save as <span class="mono">index.html</span> in your <span class="mono">play-escape</span> repo.
+      </div>
+      <div>
+        <a class="btn" href="#top" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const root = document.documentElement;
+      const saved = localStorage.getItem("play_escape_theme");
+      if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+
+      const btn = document.getElementById("themeBtn");
+      btn.addEventListener("click", () => {
+        const cur = root.getAttribute("data-theme") || "dark";
+        const next = (cur === "dark") ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("play_escape_theme", next);
+      });
+    })();
+  </script>
+</body>
+</html>
